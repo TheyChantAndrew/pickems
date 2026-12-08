@@ -331,6 +331,16 @@
       var tot12 = hall.querySelector("tr.tot .cash");
       if (tot12) tot12.textContent = "$1020";
     }
+    if (!hall.querySelector("[data-wk=\"13\"]")) {
+      var row13 = document.createElement("tr");
+      row13.setAttribute("data-wk", "13");
+      row13.innerHTML = "<td class=\"wk\">Wk 13</td><td class=\"who\" title=\"MRod (Kidney guy)\"><span class=\"hrow\"><span class=\"cup\" aria-hidden=\"true\">🏆</span><b class=\"nm\">MRod</b></span><span class=\"tag\">Kidney guy</span></td><td class=\"num\">9/14<span class=\"hnote\">won TB (45 vs 49)</span></td><td class=\"num cash\">$80<span class=\"dim\">8 entries</span></td>";
+      var top13 = hall.querySelector("tr[data-wk]") || hall.querySelector("tr.tot");
+      if (top13 && top13.parentNode) top13.parentNode.insertBefore(row13, top13);
+      else (hall.querySelector("tbody") || hall).appendChild(row13);
+      var tot13 = hall.querySelector("tr.tot .cash");
+      if (tot13) tot13.textContent = "$1100";
+    }
     Object.keys(BYE_WEEKS).forEach(function (wk) {
       if (hall.querySelector("[data-wk=\"" + wk + "\"]")) return;
       var row = document.createElement("tr");

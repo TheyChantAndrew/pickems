@@ -1,5 +1,5 @@
-<!doctype html><html lang="en" class="theme-thanksgiving"><head><meta charset="utf-8"><script>(function(){/* Pickems theme switch (Pickems Web). Inlined by build_site.py + build_submit.py right after meta charset. Must agree with theme_for(): Thanksgiving from 2026-11-01 PT = 07:00Z. */
-var T=[["2026-11-01T07:00:00Z","thanksgiving","#24110a"]],D=["halloween","#1a0b08"],
+<!doctype html><html lang="en" class="theme-christmas"><head><meta charset="utf-8"><script>(function(){/* Pickems theme switch (Pickems Web). Inlined by build_site.py + build_submit.py right after meta charset. Must agree with theme_for(): Thanksgiving from 2026-11-01 PT = 07:00Z. Christmas from 2026-12-01 PT = 08:00Z. */
+var T=[["2026-11-01T07:00:00Z","thanksgiving","#24110a"],["2026-12-01T08:00:00Z","christmas","#0c2419"]],D=["halloween","#1a0b08"],
 h=document.documentElement,pin=h.getAttribute("data-theme-pin"),q=/[?&]theme=(\w+)/.exec(location.search),
 N=[D[0]].concat(T.map(function(t){return t[1]}));
 function col(n){var c=D[1];T.forEach(function(t){if(t[1]===n)c=t[2]});return c}
@@ -16,9 +16,9 @@ for(var i=0;i<T.length;i++){var ms=Date.parse(T[i][0])-Date.now();if(ms>0&&ms<86
 document.addEventListener("visibilitychange",function(){if(!document.hidden)apply()});
 })();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%83%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Make your picks · Fam Bash Pickems</title><meta name="theme-color" content="#24110a">
+<title>Make your picks · Fam Bash Pickems</title><meta name="theme-color" content="#0c2419">
 <meta name="description" content="Weekly NFL pick'em · $10 to play · pick every game, locks at kickoff">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Fam Bash Pickems">
 <meta property="og:title" content="Make your picks · Fam Bash Pickems">
@@ -110,8 +110,10 @@ footer{font-size:12px;color:#a8957d;text-align:center;padding:18px 12px 28px}
  .bar{margin:18px 0 0;border:1px solid #3d2a4a;border-radius:14px;bottom:12px}
 }
 
-/* ===== themes: Halloween = the unscoped CSS above; Thanksgiving = overrides under .theme-thanksgiving (html + body, set by the build and theme_switch.js) ===== */
-.ti-thanksgiving{display:none} .theme-thanksgiving .ti-halloween{display:none} .theme-thanksgiving .ti-thanksgiving{display:inline}
+/* ===== themes: Halloween = the unscoped CSS above; Thanksgiving = overrides under .theme-thanksgiving; Christmas = overrides under .theme-christmas (html + body, set by the build and theme_switch.js) ===== */
+.ti-thanksgiving,.ti-christmas{display:none} .theme-thanksgiving .ti-halloween,.theme-thanksgiving .ti-christmas{display:none} .theme-thanksgiving .ti-thanksgiving{display:inline}
+.theme-christmas .ti-halloween,.theme-christmas .ti-thanksgiving{display:none} .theme-christmas .ti-christmas{display:inline}
+.theme-halloween .ti-thanksgiving,.theme-halloween .ti-christmas{display:none} .theme-halloween .ti-halloween{display:inline}
 html.theme-thanksgiving body{background-color:#1c1009;background-image:radial-gradient(circle at 8% 0,#4a1626 0,transparent 26%),radial-gradient(circle at 100% 0,#5e2c0b 0,transparent 24%)}
 html.theme-thanksgiving body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;
  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 110'%3E%3Cg transform='translate%2830 34%29 rotate%28-30%29 scale%282.1%29'%3E%3Cpath d='M0-11c5 3 8 8 8 12a8 8 0 0 1-16 0c0-4 3-9 8-12z' fill='%23e07b24'/%3E%3Cpath d='M0-8v17' stroke='%231c1009' stroke-width='1.2' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate%2878 28%29 rotate%2825%29 scale%281.6%29'%3E%3Cpath d='M0-11c5 3 8 8 8 12a8 8 0 0 1-16 0c0-4 3-9 8-12z' fill='%23d9a21b'/%3E%3Cpath d='M0-8v17' stroke='%231c1009' stroke-width='1.2' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate%2852 82%29 rotate%28160%29 scale%281.9%29'%3E%3Cpath d='M0-11c5 3 8 8 8 12a8 8 0 0 1-16 0c0-4 3-9 8-12z' fill='%23a8283c'/%3E%3Cpath d='M0-8v17' stroke='%231c1009' stroke-width='1.2' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate%2898 76%29 rotate%28-70%29 scale%281.2%29'%3E%3Cpath d='M0-11c5 3 8 8 8 12a8 8 0 0 1-16 0c0-4 3-9 8-12z' fill='%23b4570f'/%3E%3Cpath d='M0-8v17' stroke='%231c1009' stroke-width='1.2' opacity='.55'/%3E%3C/g%3E%3C/svg%3E") no-repeat left -18px bottom 70px/150px auto,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 110'%3E%3Cg transform='translate%2830 34%29 rotate%28-30%29 scale%282.1%29'%3E%3Cpath d='M0-11c5 3 8 8 8 12a8 8 0 0 1-16 0c0-4 3-9 8-12z' fill='%23e07b24'/%3E%3Cpath d='M0-8v17' stroke='%231c1009' stroke-width='1.2' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate%2878 28%29 rotate%2825%29 scale%281.6%29'%3E%3Cpath d='M0-11c5 3 8 8 8 12a8 8 0 0 1-16 0c0-4 3-9 8-12z' fill='%23d9a21b'/%3E%3Cpath d='M0-8v17' stroke='%231c1009' stroke-width='1.2' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate%2852 82%29 rotate%28160%29 scale%281.9%29'%3E%3Cpath d='M0-11c5 3 8 8 8 12a8 8 0 0 1-16 0c0-4 3-9 8-12z' fill='%23a8283c'/%3E%3Cpath d='M0-8v17' stroke='%231c1009' stroke-width='1.2' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate%2898 76%29 rotate%28-70%29 scale%281.2%29'%3E%3Cpath d='M0-11c5 3 8 8 8 12a8 8 0 0 1-16 0c0-4 3-9 8-12z' fill='%23b4570f'/%3E%3Cpath d='M0-8v17' stroke='%231c1009' stroke-width='1.2' opacity='.55'/%3E%3C/g%3E%3C/svg%3E") no-repeat right -24px bottom 30%/120px auto}
@@ -136,9 +138,39 @@ html.theme-thanksgiving .topnote.partial{background:#33200f;border-color:#d9a21b
 html.theme-thanksgiving .topnote.locked{background:#22140b;border-color:#5a3b24;border-left-color:#d9a21b}
 html.theme-thanksgiving .lockedwrap{background:#22140b;border-color:#5a3b24}
 html.theme-thanksgiving form[data-locked] .submit,html.theme-thanksgiving form[data-locked] .submit:disabled{background:#40260f;border-color:#5a3b24}
+
+/* --- Christmas (from Dec 1 PT): deep evergreen, pine, Christmas red, gold, snow. Colors and decorations only. --- */
+html.theme-christmas body{background-color:#081910;background-image:radial-gradient(circle at 8% 0,#4a1520 0,transparent 26%),radial-gradient(circle at 100% 0,#0e3d28 0,transparent 24%)}
+/* snow dots: fixed, behind the page, never in the way of taps. A slow drift; reduced motion keeps the still texture. */
+html.theme-christmas body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.4;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 200'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='14' cy='16' r='1.25'/%3E%3Ccircle cx='48' cy='34' r='.75'/%3E%3Ccircle cx='92' cy='12' r='1.45'/%3E%3Ccircle cx='136' cy='44' r='.9'/%3E%3Ccircle cx='28' cy='70' r='1.05'/%3E%3Ccircle cx='74' cy='86' r='.7'/%3E%3Ccircle cx='118' cy='102' r='1.35'/%3E%3Ccircle cx='16' cy='126' r='.8'/%3E%3Ccircle cx='58' cy='148' r='1.15'/%3E%3Ccircle cx='102' cy='164' r='.85'/%3E%3Ccircle cx='142' cy='132' r='1.2'/%3E%3Ccircle cx='38' cy='184' r='.7'/%3E%3C/g%3E%3C/svg%3E") repeat 0 0/160px 200px;animation:xmas-snow 28s linear infinite}
+@keyframes xmas-snow{from{background-position:0 0}to{background-position:0 200px}}
+@media (prefers-reduced-motion:reduce){html.theme-christmas body::before{animation:none}}
+html.theme-christmas header{position:relative;background:linear-gradient(100deg,#0c2419 0%,#0f5a32 48%,#8e1a2a 100%);border-bottom-color:#e4c15a}
+/* ornament strip under the header (sits in the gap above the form, no text there) */
+html.theme-christmas header::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:10px;pointer-events:none;opacity:.8;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 14'%3E%3Cpath d='M8 .6v2.2' stroke='%23e4c15a' stroke-width='1'/%3E%3Ccircle cx='8' cy='7.4' r='3.15' fill='%23c4273a'/%3E%3Cpath d='M5.6 6.7h4.8' stroke='%23fff' stroke-width='.7' opacity='.75'/%3E%3Cpath d='M28 .8v2' stroke='%23e4c15a' stroke-width='1'/%3E%3Ccircle cx='28' cy='7.2' r='3' fill='%23e4c15a'/%3E%3Cpath d='M25.7 6.5h4.6' stroke='%23081910' stroke-width='.6' opacity='.45'/%3E%3Cg transform='translate(48 7)' stroke='%23f4f8f5' stroke-width='.9' stroke-linecap='round'%3E%3Cpath d='M0-4.4v8.8M-3.8-2.2 3.8 2.2M-3.8 2.2 3.8-2.2'/%3E%3C/g%3E%3Cg transform='translate(66 7.2)'%3E%3Ccircle cx='-2.15' cy='-.3' r='2.35' fill='%231c7a42'/%3E%3Ccircle cx='2.15' cy='-.3' r='2.35' fill='%23125634'/%3E%3Ccircle cx='0' cy='1.55' r='1.15' fill='%23c4273a'/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0/68px 10px}
+html.theme-christmas .back{background:#0c241999} html.theme-christmas .back:hover,html.theme-christmas .back:focus-visible{background:#0c2419}
+html.theme-christmas h2{color:#f3d78a}
+html.theme-christmas .card,html.theme-christmas .game{background:#123024;border-color:#234e38}
+html.theme-christmas .game.done{border-color:#22c55e66}
+html.theme-christmas .game.missing{border-color:#f87171}
+html.theme-christmas input[type=text],html.theme-christmas input[type=number]{background:#091710;border-color:#2f6248}
+html.theme-christmas input:focus{border-color:#e4c15a;box-shadow:0 0 0 3px #e4c15a33}
+html.theme-christmas input[aria-invalid=true]{border-color:#f87171;box-shadow:0 0 0 3px #f8717140}
+html.theme-christmas .badge{background:#6e1522}
+html.theme-christmas .at{color:#c5d5c8}
+html.theme-christmas .team{background:#0d2218;border-color:#2a5c44} html.theme-christmas .team small{color:#d5e3d4}
+html.theme-christmas .team:hover{border-color:#e4c15a88}
+html.theme-christmas .team.on{background:#15803d;border-color:#4ade80} html.theme-christmas .team.on small{color:#f0fdf4}
+html.theme-christmas .bar{background:#081910ee;border-top-color:#234e38} html.theme-christmas .pbar{background:#234e38}
+@media (min-width:760px){html.theme-christmas .bar{border-color:#234e38}}
+html.theme-christmas .topnote.partial{background:#16382a;border-color:#e4c15a}
+html.theme-christmas .topnote.locked{background:#0d2218;border-color:#2a5c44;border-left-color:#e4c15a}
+html.theme-christmas .lockedwrap{background:#0d2218;border-color:#2a5c44}
+html.theme-christmas form[data-locked] .submit,html.theme-christmas form[data-locked] .submit:disabled{background:#184232;border-color:#2a5c44}
 /* the green Submit / selected-team buttons stay green: they pop against the browns and keep the ✓ */
-</style></head><body class="live theme-thanksgiving"><script>pkTheme()</script>
-<header><div class="in"><div><h1><span class="ti-halloween">🎃</span><span class="ti-thanksgiving">🦃</span> Week 9 Picks</h1>
+</style></head><body class="live theme-christmas"><script>pkTheme()</script>
+<header><div class="in"><div><h1><span class="ti-halloween">🎃</span><span class="ti-thanksgiving">🦃</span><span class="ti-christmas">🎄</span> Week 9 Picks</h1>
 <div class="meta">Fam Bash Pickems 2026 · $10 entry</div></div><a class="back" href="./">← Standings</a></div></header>
 <main><div id="topnote" class="topnote" role="status" aria-live="polite"><b>Picks are open.</b> All picks lock at the first kickoff of the week. <a class="tbtn" href="./">See the board →</a></div>
 <form id="f" novalidate autocomplete="on"><fieldset class="fs" id="fs">
@@ -412,7 +444,7 @@ if(form){
       ['name','tag','code'].forEach(k=>{const el=$('#'+k); if(el&&state[k]) el.value=state[k];});
       if(state.tb!=null) $('#tb').value=state.tb;
       if(state.code){ $('#editbox').open=true; $('#go').textContent='Update picks'; }
-      const h=$('header h1'); if(h) h.innerHTML='<span class="ti-halloween">🎃</span><span class="ti-thanksgiving">🦃</span> Week '+week+' Picks';
+      const h=$('header h1'); if(h) h.innerHTML='<span class="ti-halloween">🎃</span><span class="ti-thanksgiving">🦃</span><span class="ti-christmas">🎄</span> Week '+week+' Picks';
     }
     D.games=games.map((g,i)=>({
       game_no:i+1, matchup:g.matchup, away:g.away, home:g.home,

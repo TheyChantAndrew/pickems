@@ -234,8 +234,20 @@
     });
   }
 
+  // .announce[data-until-week="N"] stays until the live week reaches N. A missing week leaves the page's default.
+  function syncAnnounce(week) {
+    var n = Number(week);
+    if (!n) return;
+    $$(".announce[data-until-week]").forEach(function (el) {
+      var until = Number(el.getAttribute("data-until-week"));
+      if (!until) return;
+      el.hidden = n >= until;
+    });
+  }
+
   function apply(b) {
     if (!b || !b.status) return;
+    syncAnnounce(b.current_week);
     var st = b.status, text = st.text || {};
     var card = $("#status-card");
     if (card) {

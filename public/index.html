@@ -88,6 +88,12 @@ td.who,td.who .nm,td.who .tag{white-space:nowrap;overflow:hidden;text-overflow:e
  box-shadow:0 2px 0 #78350f,0 0 0 4px rgba(251,191,36,.14),0 0 12px 2px rgba(251,191,36,.28)}}   /* static glow */
 .lockbanner-t{display:block;font-size:17px;font-weight:800;color:#fff8ee;line-height:1.3}
 .lockbanner-r{display:block;font-size:13px;font-weight:600;color:#fdba74;margin-top:4px;line-height:1.35}
+/* announcement: .announce[data-until-week="N"] shows until the live week reaches N (live.js hides it). No motion. */
+.announce{margin:12px 0;padding:10px 14px;border-radius:12px;background:linear-gradient(180deg,#2a1a12,#24162e);border:1px solid #f59e0b;border-left:4px solid #ea580c;color:#fde68a;font-size:14.5px;line-height:1.45;text-align:center;overflow-wrap:break-word}
+.announce[hidden]{display:none!important}
+.announce-t{display:block;font-weight:800;color:#fff8ee;font-size:15.5px}
+.announce-s{display:block;margin-top:3px;font-size:13px;font-weight:600;color:#fdba74}
+@media (max-width:440px){.announce{padding:10px 12px;font-size:14px}.announce-t{font-size:15px;line-height:1.35}}
 #status-card[data-submit=closed][data-picks=locked] .lockline{display:none}   /* the banner says it */
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .tile{background:#1d1226;border:1px solid #3d2a4a;border-radius:12px;padding:8px 10px;min-width:0}
@@ -243,6 +249,8 @@ html.theme-thanksgiving th{background:#a4400f} html.theme-thanksgiving .picks th
 html.theme-thanksgiving .status{background:linear-gradient(180deg,#33200f,#2b1a10);border-color:#d9a21b}
 html.theme-thanksgiving .tile{background:#22140b;border-color:#4d3320}
 html.theme-thanksgiving .lockbanner{background:#22140b;border-color:#5a3b24;border-left-color:#d9a21b}
+html.theme-thanksgiving .announce{background:linear-gradient(180deg,#33200f,#2b1a10);border-color:#d9a21b;border-left-color:#a8283c;color:#f6e7cc}
+html.theme-thanksgiving .announce-t{color:#fff8ee} html.theme-thanksgiving .announce-s{color:#f2c14e}
 html.theme-thanksgiving .jump{background:#1c1009ee;border-bottom-color:#4d3320}
 html.theme-thanksgiving .jump a{background:#2b1a10;border-color:#4d3320;color:#f2c14e}
 html.theme-thanksgiving .jump a:hover,html.theme-thanksgiving .jump a:focus-visible{background:#40260f;border-color:#d9a21b}
@@ -286,6 +294,8 @@ html.theme-christmas th{background:#9b1c2c} html.theme-christmas .picks th.mon{b
 html.theme-christmas .status{background:linear-gradient(180deg,#16382a,#123024);border-color:#e4c15a}
 html.theme-christmas .tile{background:#0d2218;border-color:#234e38}
 html.theme-christmas .lockbanner{background:#0d2218;border-color:#2a5c44;border-left-color:#e4c15a}
+html.theme-christmas .announce{background:linear-gradient(180deg,#16382a,#0f2e22);border:1px solid #e4c15a;border-left:4px solid #c4273a;color:#eef6ea}
+html.theme-christmas .announce-t{color:#f3d78a} html.theme-christmas .announce-s{color:#e4c15a}
 html.theme-christmas .jump{background:#081910ee;border-bottom-color:#234e38}
 html.theme-christmas .jump a{background:#123024;border-color:#234e38;color:#f3d78a}
 html.theme-christmas .jump a:hover,html.theme-christmas .jump a:focus-visible{background:#184232;border-color:#e4c15a}
@@ -322,6 +332,7 @@ html.theme-christmas .archive-champ span{color:#f3d78a}
 <nav class="weeknav" id="weeknav" aria-label="Choose a week"><button type="button" id="week-prev">← Prev</button><span class="wklabel" id="week-now">Week</span><button type="button" id="week-next">Next →</button></nav>
 <p class="weeknote" id="week-note" hidden></p>
 <div class="archive-champ" id="archive-champ"><span>Champion</span><b id="archive-name"></b><small id="archive-score"></small></div>
+<div class="announce" data-until-week="15" role="status"><b class="announce-t">📣 Heads up: starting Week 15 (next week), the buy-in goes up to $20.</b><span class="announce-s">Week 14 is still $10.</span></div>
 <section id="status-card" class="status" data-state="live" data-week="8" data-locked="false" data-submit="closed" data-picks="locked" data-submit-close="2026-10-29T17:15:00-07:00" aria-label="Week 9 status">
 <div class="eyebrow"><span class="pill" aria-hidden="true"></span><span>Week 9 · <span data-hook="games-final">13</span> of 14 final</span></div>
 <div class="bigline">

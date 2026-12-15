@@ -24,22 +24,37 @@
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
-  function ensureCta() {
+  // Same cutover as lib/schedule.js entryFee: $10 through Week 14, $20 from Week 15.
+  function entryFee(week) {
+    var n = Number(week);
+    return n >= 15 ? 20 : 10;
+  }
+  function shownFee(b) {
+    var n = Number(b && b.fee);
+    return n > 0 ? n : entryFee(b && b.week);
+  }
+
+  function ensureCta(fee) {
     var card = $("#status-card");
     if (!card) return;
-    if (card.querySelector(".cta")) return;
-    var banner = card.querySelector(".lockbanner");
-    var cta = document.createElement("a");
-    cta.className = "cta";
-    cta.href = "/submit";
-    cta.innerHTML = "Make your picks<span>$10 entry · free to edit until lock</span>";
-    if (banner && banner.nextSibling) {
-      banner.parentNode.insertBefore(cta, banner.nextSibling);
-    } else if (banner) {
-      banner.parentNode.appendChild(cta);
-    } else {
-      card.appendChild(cta);
+    var cta = card.querySelector(".cta");
+    if (!cta) {
+      var banner = card.querySelector(".lockbanner");
+      cta = document.createElement("a");
+      cta.className = "cta";
+      cta.href = "/submit";
+      cta.appendChild(document.createTextNode("Make your picks"));
+      cta.appendChild(document.createElement("span"));
+      if (banner && banner.nextSibling) {
+        banner.parentNode.insertBefore(cta, banner.nextSibling);
+      } else if (banner) {
+        banner.parentNode.appendChild(cta);
+      } else {
+        card.appendChild(cta);
+      }
     }
+    var sub = cta.querySelector("span");
+    if (sub) sub.textContent = "$" + (Number(fee) || 10) + " entry · free to edit until lock";
   }
 
   function setHook(name, text) {
@@ -72,7 +87,7 @@
       tbody.appendChild(empty);
       return;
     }
-    var fee = Number(b.fee || 10);
+    var fee = shownFee(b);
     var gamesFinal = (b.status && b.status.games_final) || 0;
     players.forEach(function (p) {
       var tr = document.createElement("tr");
@@ -293,7 +308,7 @@
     }
     document.body.classList.remove("no-board");
     syncNav(b);
-    ensureCta();
+    ensureCta(shownFee(b));
     rebuildStandings(b);
     rebuildPicks(b);
     try { ensureHall(b); } catch (e) { /* a hall glitch must not freeze the board */ }

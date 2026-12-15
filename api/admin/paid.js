@@ -30,13 +30,14 @@ module.exports = handler(['GET', 'POST'], async (req, res, db, now) => {
     const weeks = await data.weeksAsync(db);
     const flag = await core.getPicksLocked(db, week);
     const view = lockView(wd, flag, now);
+    const fee = schedule.entryFee(week);
     if (!wd) {
-      return send(res, 200, {ok: true, week, current_week: cur, weeks, fee: 10, paid_live: false,
+      return send(res, 200, {ok: true, week, current_week: cur, weeks, fee, paid_live: false,
                              board_names: [], delete_state: {blocked: false}, picks_locked: view.picks_locked,
                              lock_source: view.lock_source, first_started: false,
                              games_count: 0, missing: true, entries: []}, H);
     }
-    return send(res, 200, {ok: true, week, current_week: cur, weeks, fee: Number(wd.entry_fee || 10),
+    return send(res, 200, {ok: true, week, current_week: cur, weeks, fee,
                            paid_live: await core.paidLive(db, week), board_names: wd.board_names || [], delete_state: core.deleteState(wd, now),
                            picks_locked: view.picks_locked, lock_source: view.lock_source, first_started: view.first_started,
                            games_count: (wd.games || []).length, source: wd.source || 'file',

@@ -158,8 +158,13 @@ function scorePlayers(entries, games, abbr, tbRevealed) {
   return players.sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
 }
 
+function weekFee(wd, week) {
+  const n = Number(wd && wd.week);
+  return schedule.entryFee(Number.isInteger(n) && n >= 1 ? n : week);
+}
+
 function buildStatus(wd, games, players, nowMs, currentWeek) {
-  const fee = Number(wd.entry_fee || 10);
+  const fee = weekFee(wd);
   const paid = players.filter(p => p.paid && !p.void);
   const pot = paid.length * fee;
   const gamesFinal = games.filter(g => g.status === 'final').length;
@@ -209,7 +214,7 @@ function degradedBoard(wd, week, nowMs) {
     status: {week, year: wd.year, state: 'open', sunday_final: !!wd.sunday_final, games_final: 0, games_total: games.length,
       picks_locked: !!wd.picks_locked, submit_open: false, live_games: [], leaders: [], leaders_count: 0,
       text: {entries: '0 entries', leader: '—', leader_short: '—', lock: '', pot: '', payout: '', updated: ''}},
-    games, players: [], fee: Number(wd.entry_fee || 10), abbr: {}};
+    games, players: [], fee: weekFee(wd, week), abbr: {}};
 }
 
 async function board(req, res, q, nowMs) {
@@ -243,7 +248,7 @@ async function board(req, res, q, nowMs) {
       packed = pack(wd, null);
     }
     const {games, players, status, abbr} = packed;
-    send(res, 200, {version: 1, week, year: wd.year, current_week: currentWeek, status, games, players, fee: Number(wd.entry_fee || 10), abbr},
+    send(res, 200, {version: 1, week, year: wd.year, current_week: currentWeek, status, games, players, fee: weekFee(wd, week), abbr},
       {'Cache-Control': 'public, max-age=0, s-maxage=15, stale-while-revalidate=30'});
   } catch (e) {
     console.error(e);

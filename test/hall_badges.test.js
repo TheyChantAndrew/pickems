@@ -16,7 +16,7 @@ function badges(doc) {
   return out;
 }
 
-test('Hall badges count each champion, including Mario three times', async () => {
+test('Hall badges count each champion, including Mario four times', async () => {
   const html = fs.readFileSync(path.join(__dirname, '../public/index.html'), 'utf8');
   const errors = [];
   const vc = new VirtualConsole();
@@ -24,44 +24,51 @@ test('Hall badges count each champion, including Mario three times', async () =>
   const dom = new JSDOM(html, {url: 'https://fambash-pickems.vercel.app/', virtualConsole: vc, runScripts: 'outside-only'});
   const {window} = dom;
   const doc = window.document;
-  const wk13 = doc.querySelector('.hall tr[data-wk="13"]');
-  assert.ok(wk13);
-  assert.equal(wk13.querySelector('.wk').textContent, 'Wk 13');
-  assert.equal(wk13.querySelector('b.nm').textContent, 'MRod');
-  assert.equal(wk13.querySelector('.tag').textContent, 'Kidney guy');
-  assert.equal(wk13.querySelector('.hnote').textContent, 'won TB (45 vs 49)');
-  assert.match(wk13.textContent, /9\/14/);
-  assert.match(wk13.textContent, /\$80/);
-  assert.match(wk13.textContent, /8 entries/);
-  assert.equal(doc.querySelector('.hall tr[data-wk="13"]').nextElementSibling.getAttribute('data-wk'), '12');
-  const wk11 = [...doc.querySelectorAll('.hall tr')].find(tr => tr.querySelector('.wk') && tr.querySelector('.wk').textContent === 'Wk 11');
-  const wk3 = [...doc.querySelectorAll('.hall tr')].find(tr => tr.querySelector('.wk') && tr.querySelector('.wk').textContent === 'Wk 3');
-  assert.equal(wk11.querySelector('.tag').textContent, 'The one kidney man');
-  assert.equal(wk3.querySelector('.tag').textContent, 'FAM BASH');
-  assert.equal(doc.querySelector('.hall tr.tot .cash').textContent, '$1100');
-  assert.deepEqual(badges(doc).Mario, ['×3', '×3', '×3']);
+  const wk14 = doc.querySelector('.hall tr[data-wk="14"]');
+  assert.ok(wk14);
+  assert.equal(wk14.querySelector('.wk').textContent, 'Wk 14');
+  assert.equal(wk14.querySelector('b.nm').textContent, 'Mario');
+  assert.equal(wk14.querySelector('.tag').textContent, 'Niños Bonitos');
+  assert.equal(wk14.querySelector('.hnote').textContent, 'won outright');
+  assert.match(wk14.textContent, /12\/15/);
+  assert.match(wk14.textContent, /\$80/);
+  assert.match(wk14.textContent, /8 entries/);
+  assert.equal(doc.querySelector('.hall tr[data-wk="14"]').nextElementSibling.getAttribute('data-wk'), '13');
+  const wk8 = [...doc.querySelectorAll('.hall tr')].find(tr => tr.querySelector('.wk') && tr.querySelector('.wk').textContent === 'Wk 8');
+  const wk6 = [...doc.querySelectorAll('.hall tr')].find(tr => tr.querySelector('.wk') && tr.querySelector('.wk').textContent === 'Wk 6');
+  const wk5 = [...doc.querySelectorAll('.hall tr')].find(tr => tr.querySelector('.wk') && tr.querySelector('.wk').textContent === 'Wk 5');
+  assert.equal(wk8.querySelector('.tag').textContent, 'Niños Bonitos');
+  assert.equal(wk6.querySelector('.tag').textContent, 'Niños Bonitos');
+  assert.equal(wk5.querySelector('.tag').textContent, 'Niños Bonitos');
+  assert.equal(doc.querySelector('.hall tr.tot .cash').textContent, '$1180');
+  assert.deepEqual(badges(doc).Mario, ['×4', '×4', '×4', '×4']);
   assert.deepEqual(badges(doc).Andy, ['×3', '×3', '×3']);
   assert.deepEqual(badges(doc).MRod, ['×3', '×3', '×3']);
   for (const name of ['Nick', 'GC', 'Chantal']) assert.deepEqual(badges(doc)[name], ['']);
 
-  wk13.remove();
-  doc.querySelector('.hall tr.tot .cash').textContent = '$1020';
+  wk14.remove();
+  doc.querySelector('.hall tr.tot .cash').textContent = '$1100';
   doc.querySelectorAll('.hall .xw').forEach(el => el.remove());
-  window.fetch = () => Promise.resolve({ok: true, json: async () => ({status: {text: {}}, players: [], games: [], week: 13, current_week: 13})});
+  window.fetch = () => Promise.resolve({ok: true, json: async () => ({status: {text: {}}, players: [], games: [], week: 14, current_week: 14})});
   window.setInterval = () => 0;
   window.eval(fs.readFileSync(path.join(__dirname, '../public/live.js'), 'utf8'));
-  window.PickemsLive.apply({status: {text: {}}, players: [], games: [], week: 13, current_week: 13});
+  window.PickemsLive.apply({status: {text: {}}, players: [], games: [], week: 14, current_week: 14});
 
-  const added = doc.querySelector('.hall tr[data-wk="13"]');
+  const added = doc.querySelector('.hall tr[data-wk="14"]');
   assert.ok(added);
-  assert.equal(added.nextElementSibling.getAttribute('data-wk'), '12');
-  assert.equal(added.querySelector('b.nm').textContent, 'MRod');
-  assert.equal(added.querySelector('.tag').textContent, 'Kidney guy');
-  assert.equal(wk11.querySelector('.tag').textContent, 'The one kidney man');
-  assert.equal(wk3.querySelector('.tag').textContent, 'FAM BASH');
-  assert.equal(doc.querySelector('.hall tr.tot .cash').textContent, '$1100');
+  assert.equal(added.nextElementSibling.getAttribute('data-wk'), '13');
+  assert.equal(added.querySelector('b.nm').textContent, 'Mario');
+  assert.equal(added.querySelector('.tag').textContent, 'Niños Bonitos');
+  assert.equal(added.querySelector('.hnote').textContent, 'won outright');
+  assert.match(added.textContent, /12\/15/);
+  assert.match(added.textContent, /\$80/);
+  assert.match(added.textContent, /8 entries/);
+  assert.equal(wk8.querySelector('.tag').textContent, 'Niños Bonitos');
+  assert.equal(wk6.querySelector('.tag').textContent, 'Niños Bonitos');
+  assert.equal(wk5.querySelector('.tag').textContent, 'Niños Bonitos');
+  assert.equal(doc.querySelector('.hall tr.tot .cash').textContent, '$1180');
   const after = badges(doc);
-  assert.deepEqual(after.Mario, ['×3', '×3', '×3']);
+  assert.deepEqual(after.Mario, ['×4', '×4', '×4', '×4']);
   assert.deepEqual(after.Andy, ['×3', '×3', '×3']);
   assert.deepEqual(after.MRod, ['×3', '×3', '×3']);
   for (const name of ['Nick', 'GC', 'Chantal']) assert.deepEqual(after[name], ['']);

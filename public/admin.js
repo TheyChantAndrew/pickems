@@ -18,6 +18,11 @@
   try { token = decodeURIComponent(token); } catch (e) { token = ""; }
   var $ = function (id) { return document.getElementById(id); };
   var state = {week: null, fee: 10, live: false, locked: null, lockSource: "open", firstStarted: false, rows: [], paper: [], pending: 0, loadSeq: 0, del: null};
+  // Placeholder until GET /api/admin/paid returns. Same cutover as lib/schedule.js entryFee.
+  function entryFee(week) {
+    var n = Number(week);
+    return n >= 15 ? 20 : 10;
+  }
 
   function nameKey(n) { return String(n == null ? "" : n).trim().toLowerCase().replace(/\s+/g, " "); }
   function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
@@ -365,7 +370,7 @@
       var j = res[0], b = res[1];
       if (seq !== state.loadSeq) return;
       if (!week) return load(j.week);                // first load: the server picks the current week
-      state.week = j.week; state.fee = Number(j.fee || 10); state.live = !!j.paid_live; state.del = j.delete_state || null; takeLock(j); paintLock(); paintWeekTools(j);
+      state.week = j.week; state.fee = Number(j.fee) > 0 ? Number(j.fee) : entryFee(j.week); state.live = !!j.paid_live; state.del = j.delete_state || null; takeLock(j); paintLock(); paintWeekTools(j);
       var players = (b && String(b.week) === String(j.week) && b.players) || [];
       var byEntry = {}, byKey = {}, byName = {};
       players.forEach(function (p) { if (p.entry != null) byEntry[nameKey(p.entry)] = p; byKey[p.key] = p; byName[nameKey(p.name)] = p; });

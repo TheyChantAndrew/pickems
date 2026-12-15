@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const DESC = "Weekly NFL pick'em · $10 to play · pick every game, locks at kickoff";
+const DESC = "Weekly NFL pick'em · $20 to play · pick every game, locks at kickoff";
+const ARCHIVE_DESC = "Weekly NFL pick'em · $10 to play · pick every game, locks at kickoff";
 
 function head(file) {
   const html = fs.readFileSync(path.join(__dirname, '../public', file), 'utf8');
@@ -39,7 +40,9 @@ test('link previews do not name a week or stale standings', () => {
     assert.equal(attr(h, /<title>([^<]*)<\/title>/), 'Fam Bash Pickems', file);
     assert.equal(attr(h, /property="og:title" content="([^"]*)"/), '🦃 Fam Bash Pickems', file);
     assert.equal(attr(h, /name="twitter:title" content="([^"]*)"/), 'Fam Bash Pickems', file);
-    assert.equal(attr(h, /name="description" content="([^"]*)"/), DESC, file);
+    assert.equal(attr(h, /name="description" content="([^"]*)"/), ARCHIVE_DESC, file);
+    assert.equal(attr(h, /property="og:description" content="([^"]*)"/), ARCHIVE_DESC, file);
+    assert.equal(attr(h, /name="twitter:description" content="([^"]*)"/), ARCHIVE_DESC, file);
     assert.doesNotMatch(h, /Week \d/, file);
   }
 });

@@ -223,7 +223,7 @@ test('the live board says owes $20 and $20 entry from Week 15, and $10 before th
   assert.match(doc.querySelector('.cta span').textContent, /^\$20 entry/);
   assert.match(doc.querySelector('[data-hook="payout"]').textContent, /^\$20$/);
   assert.equal(doc.querySelector('[data-wk="14"] .cash').textContent, '$808 entries');
-  assert.equal(doc.querySelector('tr.tot .cash').textContent, '$1180');
+  assert.equal(doc.querySelector('tr.tot .cash').textContent, '$1320');
   assert.doesNotMatch(doc.getElementById('standings').textContent, /owes \$10/);
 
   payload = boardPayload(14, 10);
@@ -232,7 +232,7 @@ test('the live board says owes $20 and $20 entry from Week 15, and $10 before th
   assert.match(doc.querySelector('.cta span').textContent, /^\$10 entry/);
   assert.match(doc.querySelector('[data-hook="payout"]').textContent, /^\$10$/);
   assert.equal(doc.querySelector('[data-wk="14"] .cash').textContent, '$808 entries');
-  assert.equal(doc.querySelector('tr.tot .cash').textContent, '$1180');
+  assert.equal(doc.querySelector('tr.tot .cash').textContent, '$1320');
 
   payload = boardPayload(15, null);
   dom.window.PickemsLive.refresh();

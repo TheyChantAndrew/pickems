@@ -18,14 +18,14 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)appl
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Make your picks · Fam Bash Pickems</title><meta name="theme-color" content="#0c2419">
-<meta name="description" content="Weekly NFL pick'em · $20 to play · pick every game, locks at kickoff">
+<title>Season complete · Fam Bash Pickems</title><meta name="theme-color" content="#0c2419">
+<meta name="description" content="2026 Fam Bash Pickems season is complete · Hall of Champions">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Fam Bash Pickems">
-<meta property="og:title" content="Make your picks · Fam Bash Pickems">
-<meta property="og:description" content="Weekly NFL pick'em · $20 to play · pick every game, locks at kickoff">
+<meta property="og:title" content="Season complete · Fam Bash Pickems">
+<meta property="og:description" content="2026 Fam Bash Pickems season is complete · Hall of Champions">
 <meta property="og:image" content="https://fambash-pickems.vercel.app/og-image.png"><meta property="og:url" content="https://fambash-pickems.vercel.app/submit">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Make your picks · Fam Bash Pickems">
-<meta name="twitter:description" content="Weekly NFL pick'em · $20 to play · pick every game, locks at kickoff"><meta name="twitter:image" content="https://fambash-pickems.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Season complete · Fam Bash Pickems">
+<meta name="twitter:description" content="2026 Fam Bash Pickems season is complete · Hall of Champions"><meta name="twitter:image" content="https://fambash-pickems.vercel.app/og-image.png">
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -178,12 +178,17 @@ html.theme-christmas .topnote.partial{background:#16382a;border-color:#e4c15a}
 html.theme-christmas .topnote.locked{background:#0d2218;border-color:#2a5c44;border-left-color:#e4c15a}
 html.theme-christmas .lockedwrap{background:#0d2218;border-color:#2a5c44}
 html.theme-christmas form[data-locked] .submit,html.theme-christmas form[data-locked] .submit:disabled{background:#184232;border-color:#2a5c44}
+body.season-over #f,body.season-over footer{display:none!important}
+body.season-over #season-closed{display:block}
+#season-closed{display:none}
 /* the green Submit / selected-team buttons stay green: they pop against the browns and keep the ✓ */
-</style></head><body class="live theme-christmas"><script>pkTheme()</script>
-<header><div class="in"><div><h1><span class="ti-halloween">🎃</span><span class="ti-thanksgiving">🦃</span><span class="ti-christmas">🎄</span> Week 9 Picks</h1>
-<div class="meta">Fam Bash Pickems 2026 · $<span data-fee-amt>20</span> entry</div></div><a class="back" href="./">← Standings</a></div></header>
-<main><div class="announce" data-until-week="15" role="status"><b class="announce-t">📣 Heads up: starting Week 15 (next week), the buy-in goes up to $20.</b><span class="announce-s">Week 14 is still $10.</span></div>
-<div id="topnote" class="topnote" role="status" aria-live="polite"><b>Picks are open.</b> All picks lock at the first kickoff of the week. <a class="tbtn" href="./">See the board →</a></div>
+</style></head><body class="live theme-christmas season-over"><script>pkTheme()</script>
+<header><div class="in"><div><h1><span class="ti-halloween">🎃</span><span class="ti-thanksgiving">🦃</span><span class="ti-christmas">🎄</span> Season complete</h1>
+<div class="meta">Fam Bash Pickems 2026 · picks closed</div></div><a class="back" href="./">← Hall of Champions</a></div></header>
+<main><div class="announce" data-until-week="15" role="status" hidden><b class="announce-t">📣 Heads up: starting Week 15 (next week), the buy-in goes up to $20.</b><span class="announce-s">Week 14 is still $10.</span></div>
+<div class="announce wrapup" role="status"><b class="announce-t">🏁 That's a wrap on the 2026 Fam Bash Pickems season!</b><span class="announce-s">Thanks for playing all year. Congrats to Andy on the Week 16 win, and to Mario, our season leader with 5 weekly wins ($510). See you next season!</span></div>
+<div id="season-closed" class="topnote locked" role="status"><b>Picks are closed for the season.</b> The 2026 Fam Bash Pickems season is over. <a class="tbtn" href="./">See the Hall of Champions →</a></div>
+<div id="topnote" class="topnote" role="status" aria-live="polite" hidden><b>Picks are open.</b> All picks lock at the first kickoff of the week. <a class="tbtn" href="./">See the board →</a></div>
 <form id="f" novalidate autocomplete="on"><fieldset class="fs" id="fs">
 <div class="card" id="who"><div class="row two">
  <div><label for="name">Your name</label><input id="name" name="name" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" placeholder="e.g. Maria R" aria-describedby="name-help name-err" required>
@@ -493,9 +498,29 @@ if(form){
       el.hidden=n>=until;
     });
   }
+  let seasonOver=true;
+  function paintSeason(){
+    document.body.classList.toggle('season-over', seasonOver);
+    const wrap=$('.announce.wrapup'); if(wrap) wrap.hidden=!seasonOver;
+    const closed=$('#season-closed'); if(closed) closed.hidden=!seasonOver;
+    const note=$('#topnote');
+    if(note) note.hidden=!!seasonOver;
+    const h1=$('header h1');
+    if(h1 && seasonOver){
+      h1.innerHTML='<span class="ti-halloween">🎃</span><span class="ti-thanksgiving">🦃</span><span class="ti-christmas">🎄</span> Season complete';
+    }
+    const meta=$('header .meta');
+    if(meta && seasonOver) meta.innerHTML='Fam Bash Pickems 2026 · picks closed';
+    if(meta && !seasonOver) meta.innerHTML='Fam Bash Pickems 2026 · $<span data-fee-amt>'+(D.fee||20)+'</span> entry';
+    if(seasonOver) $$('.announce[data-until-week]').forEach(el=>{el.hidden=true;});
+    else $$('.announce[data-until-week]').forEach(el=>{el.hidden=false;});
+  }
   function pullGames(){
     return fetch(D.apiBase+'/api/games',{cache:'no-store'}).then(r=>r.json()).then(s=>{
       if(!s||!s.ok) return;
+      if(typeof s.season_over==='boolean') seasonOver=s.season_over;
+      paintSeason();
+      if(seasonOver) return;
       if(s.fee) paintFee(s.fee);
       syncAnnounce(s.current_week);
       if(s.now) skew=Date.parse(s.now)-Date.now();

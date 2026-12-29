@@ -29,6 +29,7 @@ function slate(week, storedFee) {
 const stored = {
   14: slate(14, 99),
   15: slate(15, 10),
+  16: slate(16, 20),
   18: slate(18, 10)
 };
 
@@ -44,6 +45,9 @@ function person(week, id, name, paid) {
 const entries = [14, 15, 18].flatMap(week => [
   person(week, week * 10 + 1, 'Andy', 1),
   person(week, week * 10 + 2, 'Mario', 0)
+]).concat([
+  person(16, 161, 'Andy', 1),
+  person(16, 162, 'Mario', 1)
 ]);
 
 const db = {
@@ -97,17 +101,19 @@ const espnWeek = {
   }]
 };
 
-test('entry fee is $10 through Week 14 and $20 from Week 15', () => {
+test('entry fee is $10 through Week 14, $20 in Week 15, and $50 from Week 16', () => {
   assert.equal(entryFee(1), 10);
   assert.equal(entryFee(14), 10);
   assert.equal(entryFee(15), 20);
-  assert.equal(entryFee(18), 20);
-  assert.equal(entryFee('15'), 20);
+  assert.equal(entryFee(16), 50);
+  assert.equal(entryFee(18), 50);
+  assert.equal(entryFee('16'), 50);
   assert.equal(entryFee(0), 10);
   assert.equal(entryFee(null), 10);
   assert.equal(parseEspn(espnWeek, 14, 2026).entry_fee, 10);
   assert.equal(parseEspn(espnWeek, 15, 2026).entry_fee, 20);
-  assert.equal(parseEspn(espnWeek, 18, 2026).entry_fee, 20);
+  assert.equal(parseEspn(espnWeek, 16, 2026).entry_fee, 50);
+  assert.equal(parseEspn(espnWeek, 18, 2026).entry_fee, 50);
   assert.equal(data.loadWeek(8).entry_fee, 10);
   assert.equal(data.loadWeek(9).entry_fee, 10);
 });
@@ -131,11 +137,22 @@ test('a stored entry_fee of 10 does not keep Week 15 at $10', async () => {
   assert.equal(cur.body.players.length, 2);
   assert.equal(cur.body.players.find(p => p.name === 'Mario').paid, false);
 
+  const week16 = await call(board, '/api/games?board=1&week=16');
+  assert.equal(week16.status, 200, JSON.stringify(week16.body));
+  assert.equal(week16.body.fee, 50);
+  assert.equal(week16.body.season_over, true);
+  assert.equal(week16.body.status.submit_open, false);
+  assert.equal(week16.body.status.pot, 100);
+  assert.equal(week16.body.status.payout, 100);
+  assert.equal(week16.body.status.text.pot, '$100');
+  assert.equal(week16.body.players.find(p => p.name === 'Mario').paid, true);
+  assert.match(stored[16], /"entry_fee":20/);
+
   const later = await call(board, '/api/games?board=1&week=18');
   assert.equal(later.status, 200, JSON.stringify(later.body));
-  assert.equal(later.body.fee, 20);
-  assert.equal(later.body.status.pot, 20);
-  assert.equal(later.body.status.payout, 20);
+  assert.equal(later.body.fee, 50);
+  assert.equal(later.body.status.pot, 50);
+  assert.equal(later.body.status.payout, 50);
 
   const past = await call(board, '/api/games?board=1&week=14');
   assert.equal(past.status, 200, JSON.stringify(past.body));
@@ -163,10 +180,13 @@ test('admin paid view uses $20 from Week 15, including a week that is not stored
   assert.equal(past.status, 200, JSON.stringify(past.body));
   assert.equal(past.body.fee, 10);
 
-  const missingLater = await call(paid, '/api/admin/paid?week=16', headers);
-  assert.equal(missingLater.status, 200, JSON.stringify(missingLater.body));
-  assert.equal(missingLater.body.missing, true);
-  assert.equal(missingLater.body.fee, 20);
+  const week16 = await call(paid, '/api/admin/paid?week=16', headers);
+  assert.equal(week16.status, 200, JSON.stringify(week16.body));
+  assert.equal(week16.body.fee, 50);
+
+  const later = await call(paid, '/api/admin/paid?week=18', headers);
+  assert.equal(later.status, 200, JSON.stringify(later.body));
+  assert.equal(later.body.fee, 50);
 
   const missingPast = await call(paid, '/api/admin/paid?week=13', headers);
   assert.equal(missingPast.status, 200, JSON.stringify(missingPast.body));
@@ -188,7 +208,7 @@ function waitFor(fn, ms = 2000) {
 
 function boardPayload(week, fee) {
   const body = {
-    week, current_week: 15, year: 2026,
+    week, current_week: 15, year: 2026, season_over: false,
     status: {
       week, state: 'open', text: {payout: '$' + (fee || 0), pot: '$' + (fee || 0), entries: '2 entries', leader: '—', leader_short: '—', lock: 'Picks open', updated: ''},
       games_final: 0, games_total: 1, submit_open: week === 15, picks_locked: false, payout: fee || 0, pot: fee || 0, entries: 2, leaders: []
@@ -223,7 +243,7 @@ test('the live board says owes $20 and $20 entry from Week 15, and $10 before th
   assert.match(doc.querySelector('.cta span').textContent, /^\$20 entry/);
   assert.match(doc.querySelector('[data-hook="payout"]').textContent, /^\$20$/);
   assert.equal(doc.querySelector('[data-wk="14"] .cash').textContent, '$808 entries');
-  assert.equal(doc.querySelector('tr.tot .cash').textContent, '$1320');
+  assert.equal(doc.querySelector('tr.tot .cash').textContent, '$1420');
   assert.doesNotMatch(doc.getElementById('standings').textContent, /owes \$10/);
 
   payload = boardPayload(14, 10);
@@ -232,7 +252,16 @@ test('the live board says owes $20 and $20 entry from Week 15, and $10 before th
   assert.match(doc.querySelector('.cta span').textContent, /^\$10 entry/);
   assert.match(doc.querySelector('[data-hook="payout"]').textContent, /^\$10$/);
   assert.equal(doc.querySelector('[data-wk="14"] .cash').textContent, '$808 entries');
-  assert.equal(doc.querySelector('tr.tot .cash').textContent, '$1320');
+  assert.equal(doc.querySelector('tr.tot .cash').textContent, '$1420');
+
+  payload = boardPayload(16, 50);
+  payload.season_over = false;
+  payload.current_week = 16;
+  payload.status.submit_open = true;
+  dom.window.PickemsLive.refresh();
+  await waitFor(() => /owes \$50/.test(doc.getElementById('standings').textContent));
+  assert.match(doc.querySelector('.cta span').textContent, /^\$50 entry/);
+  assert.match(doc.querySelector('[data-hook="payout"]').textContent, /^\$50$/);
 
   payload = boardPayload(15, null);
   dom.window.PickemsLive.refresh();
@@ -244,7 +273,7 @@ test('the live board says owes $20 and $20 entry from Week 15, and $10 before th
 
 test('submit copy states $20 and follows the fee the server sends', async () => {
   const html = fs.readFileSync(path.join(__dirname, '../public/submit.html'), 'utf8');
-  assert.match(html, /\$20 to play/);
+  assert.match(html, /season is complete/);
   assert.match(html, /data-fee-amt>20</);
   assert.doesNotMatch(html, /\$10 entry/);
   assert.doesNotMatch(html, /Pay Andy \$10/);
@@ -261,7 +290,7 @@ test('submit copy states $20 and follows the fee the server sends', async () => 
       beforeParse(window) {
         window.setInterval = () => 0;
         window.fetch = () => Promise.resolve({ok: true, json: async () => ({
-          ok: true, week, current_week: week, fee, open: true, locked: false,
+          ok: true, week, current_week: week, fee, season_over: false, open: true, locked: false,
           now: '2026-12-15T18:00:00.000Z', games: [{
             matchup: 'SEA @ SF', away: 'SEA', home: 'SF', away_team: 'Seattle', home_team: 'San Francisco',
             kickoff: '2026-12-20T01:15:00Z', kickoff_label: 'Fri 12/19 5:15PM PT', is_monday: false, locked: false
@@ -279,6 +308,7 @@ test('submit copy states $20 and follows the fee the server sends', async () => 
   }
   await open(20, 15);
   await open(10, 14);
+  await open(50, 16);
 });
 
 test('the admin page prices a Week 15 entry at $20', async () => {

@@ -173,7 +173,7 @@ function buildStatus(wd, games, players, nowMs, currentWeek) {
   const state = gamesFinal === gamesTotal && gamesTotal ? 'final' : games.some(g => g.status === 'live') ? 'live' : 'open';
   const L = core.withLocks(Object.assign({}, wd, {picks_locked: wd.picks_locked}), nowMs);
   const locked = L.locked;
-  const submitOpen = wd.open !== false && wd.week === currentWeek && !locked;
+  const submitOpen = !schedule.seasonOver() && wd.open !== false && wd.week === currentWeek && !locked;
   const text = {
     pot: '$' + pot,
     payout: '$' + pot,
@@ -248,13 +248,14 @@ async function board(req, res, q, nowMs) {
       packed = pack(wd, null);
     }
     const {games, players, status, abbr} = packed;
-    send(res, 200, {version: 1, week, year: wd.year, current_week: currentWeek, status, games, players, fee: weekFee(wd, week), abbr},
+    send(res, 200, {version: 1, week, year: wd.year, current_week: currentWeek, season_over: schedule.seasonOver(), status, games, players, fee: weekFee(wd, week), abbr},
       {'Cache-Control': 'public, max-age=0, s-maxage=15, stale-while-revalidate=30'});
   } catch (e) {
     console.error(e);
     if (wd) {
       const body = degradedBoard(wd, week, nowMs);
       body.current_week = currentWeek;
+      body.season_over = schedule.seasonOver();
       return send(res, 200, body, {'Cache-Control': 'no-store'});
     }
     return send(res, 500, {ok: false, error: 'Server error, please try again.', code: 'ERR'});

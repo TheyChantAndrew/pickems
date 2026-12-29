@@ -281,6 +281,8 @@
     if (wrap) wrap.hidden = !over;
     var recap = $("#season-recap");
     if (recap) recap.hidden = !over;
+    var donors = $("#season-donors");
+    if (donors) donors.hidden = !over;
     if (over) $$(".announce[data-until-week]").forEach(function (el) { el.hidden = true; });
     else $$(".announce[data-until-week]").forEach(function (el) { el.hidden = false; });
     if (!over) syncAnnounce(b.current_week);

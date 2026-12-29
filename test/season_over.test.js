@@ -43,6 +43,21 @@ test('the season-over flag is on and the wrap-up copy is on both pages', () => {
   assert.match(home, /5 wins · \$510/);
   assert.match(home, /Total paid out/);
   assert.match(home, /\$1420/);
+  assert.match(home, /id="season-donors"/);
+  assert.match(home, /Top Donators/);
+  assert.match(home, /Most paid in without a weekly win\. Thanks for funding the pot!/);
+  const donors = [...home.matchAll(/<li data-rank="(\d+)"><span class="who"><span class="rk">([^<]+)<\/span><span class="nm">([^<]+)<\/span><\/span><span class="sub">([^<]+)<\/span><\/li>/g)]
+    .map(m => ({rank: m[1], label: m[2], name: m[3], paid: m[4]}));
+  assert.deepEqual(donors, [
+    {rank: '1', label: 'T1', name: 'David (Cool Cats)', paid: '$130 · 12 weeks'},
+    {rank: '1', label: 'T1', name: 'Oscar Garcia (Cool Cats)', paid: '$130 · 12 weeks'},
+    {rank: '3', label: 'T3', name: 'Wablo', paid: '$60 · 6 weeks'},
+    {rank: '3', label: 'T3', name: 'Nick G (Da Unc)', paid: '$60 · 5 weeks'},
+    {rank: '5', label: '5', name: 'Cristian', paid: '$40 · 4 weeks'},
+    {rank: '6', label: '6', name: 'El Cookie', paid: '$30 · 3 weeks'}
+  ]);
+  assert.ok(home.indexOf('id="season-recap"') < home.indexOf('id="season-donors"'));
+  assert.ok(home.indexOf('id="season-donors"') < home.indexOf('id="sec-champs"'));
   assert.doesNotMatch(home, /Your name could be next/);
   assert.match(home, /That's a wrap on the 2026 season/);
   assert.ok(home.indexOf('announce wrapup') < home.indexOf('id="sec-champs"'));
@@ -86,6 +101,10 @@ test('the home page features the Hall under the wrap-up and hides pick invites',
   assert.equal(wrap.hidden, false);
   assert.equal(doc.querySelector('.announce[data-until-week]').hidden, true);
   assert.equal(doc.getElementById('season-recap').hidden, false);
+  assert.equal(doc.getElementById('season-donors').hidden, false);
+  assert.deepEqual([...doc.querySelectorAll('#season-donors .nm')].map(el => el.textContent), [
+    'David (Cool Cats)', 'Oscar Garcia (Cool Cats)', 'Wablo', 'Nick G (Da Unc)', 'Cristian', 'El Cookie'
+  ]);
   assert.ok(wrap.compareDocumentPosition(hall) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING);
   assert.ok(hall.compareDocumentPosition(standings) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING);
   assert.match(doc.querySelector('.hype').textContent, /wrap on the 2026 season/);

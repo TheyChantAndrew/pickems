@@ -47,7 +47,7 @@ test('every inline theme switch agrees with theme_for and defaults to Christmas'
   }
   assert.match(page('submit.html'), /html\.theme-christmas \.team\.on\{background:#15803d/);
   assert.match(page('index.html'), /class="theme-christmas"/);
-  assert.match(page('submit.html'), /<body class="live theme-christmas">/);
+  assert.match(page('submit.html'), /<body class="live theme-christmas season-over">/);
   assert.match(page('week6.html'), /<body class="theme-christmas">/);
   assert.match(page('week7.html'), /<body class="theme-christmas">/);
 });

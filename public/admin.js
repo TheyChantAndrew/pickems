@@ -21,6 +21,7 @@
   // Placeholder until GET /api/admin/paid returns. Same cutover as lib/schedule.js entryFee.
   function entryFee(week) {
     var n = Number(week);
+    if (n >= 16) return 50;
     return n >= 15 ? 20 : 10;
   }
 

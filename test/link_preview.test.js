@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const DESC = "Weekly NFL pick'em · $20 to play · pick every game, locks at kickoff";
+const DESC = "2026 Fam Bash Pickems season is complete · Hall of Champions";
 const ARCHIVE_DESC = "Weekly NFL pick'em · $10 to play · pick every game, locks at kickoff";
 
 function head(file) {
@@ -28,11 +28,11 @@ test('link previews do not name a week or stale standings', () => {
   assert.match(home, /og-image\.png/);
 
   const submit = head('submit.html');
-  assert.equal(attr(submit, /<title>([^<]*)<\/title>/), 'Make your picks · Fam Bash Pickems');
+  assert.equal(attr(submit, /<title>([^<]*)<\/title>/), 'Season complete · Fam Bash Pickems');
   assert.equal(attr(submit, /name="description" content="([^"]*)"/), DESC);
-  assert.equal(attr(submit, /property="og:title" content="([^"]*)"/), 'Make your picks · Fam Bash Pickems');
+  assert.equal(attr(submit, /property="og:title" content="([^"]*)"/), 'Season complete · Fam Bash Pickems');
   assert.equal(attr(submit, /property="og:description" content="([^"]*)"/), DESC);
-  assert.equal(attr(submit, /name="twitter:title" content="([^"]*)"/), 'Make your picks · Fam Bash Pickems');
+  assert.equal(attr(submit, /name="twitter:title" content="([^"]*)"/), 'Season complete · Fam Bash Pickems');
   assert.equal(attr(submit, /name="twitter:description" content="([^"]*)"/), DESC);
 
   for (const file of ['week5.html', 'week6.html', 'week7.html']) {

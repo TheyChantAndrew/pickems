@@ -2,7 +2,8 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {submit, codeHash, withLocks} = require('../lib/core');
 const {withLocks: rawLocks} = require('../lib/core_part1');
-const {tiebreakerGame, pickRevealed} = require('../lib/schedule');
+const {tiebreakerGame, pickRevealed, setSeasonOverForTests} = require('../lib/schedule');
+setSeasonOverForTests(false);
 const {applyLock, getPicksLocked, setPicksLocked} = require('../lib/lock');
 
 const NOW = Date.parse('2026-11-21T18:00:00Z');

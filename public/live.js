@@ -24,10 +24,17 @@
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
-  // Same cutover as lib/schedule.js entryFee: $10 through Week 14, $20 from Week 15.
+  // Same cutover as lib/schedule.js: $10 through Week 14, $20 in Week 15, $50 from Week 16.
+  // Flip SEASON_OVER to false next season (and in lib/schedule.js) to reopen picks.
+  var SEASON_OVER = true;
   function entryFee(week) {
     var n = Number(week);
+    if (n >= 16) return 50;
     return n >= 15 ? 20 : 10;
+  }
+  function isSeasonOver(b) {
+    if (b && typeof b.season_over === "boolean") return b.season_over;
+    return SEASON_OVER;
   }
   function shownFee(b) {
     var n = Number(b && b.fee);
@@ -38,6 +45,11 @@
     var card = $("#status-card");
     if (!card) return;
     var cta = card.querySelector(".cta");
+    if (document.body.classList.contains("season-over")) {
+      if (cta) cta.hidden = true;
+      return;
+    }
+    if (cta) cta.hidden = false;
     if (!cta) {
       var banner = card.querySelector(".lockbanner");
       cta = document.createElement("a");
@@ -263,6 +275,17 @@
   function apply(b) {
     if (!b || !b.status) return;
     syncAnnounce(b.current_week);
+    var over = isSeasonOver(b);
+    document.body.classList.toggle("season-over", over);
+    var wrap = $(".announce.wrapup");
+    if (wrap) wrap.hidden = !over;
+    var recap = $("#season-recap");
+    if (recap) recap.hidden = !over;
+    var donors = $("#season-donors");
+    if (donors) donors.hidden = !over;
+    if (over) $$(".announce[data-until-week]").forEach(function (el) { el.hidden = true; });
+    else $$(".announce[data-until-week]").forEach(function (el) { el.hidden = false; });
+    if (!over) syncAnnounce(b.current_week);
     var st = b.status, text = st.text || {};
     var card = $("#status-card");
     if (card) {
@@ -291,7 +314,11 @@
       var meta = $(".meta");
       if (meta) {
         var first = meta.childNodes[0];
-        if (first && first.nodeType === 3) first.textContent = "Week " + wk + " · " + (b.year || "");
+        if (first && first.nodeType === 3) {
+          first.textContent = over && (!b.current_week || wk === b.current_week)
+            ? ((b.year || "2026") + " season complete")
+            : ("Week " + wk + " · " + (b.year || ""));
+        }
       }
       var eyebrow = $(".eyebrow span:last-child");
       if (eyebrow) {
@@ -302,9 +329,12 @@
       var hype = $(".hype");
       if (hype) {
         if (BYE_WEEKS[wk]) hype.textContent = BYE_WEEKS[wk] + ". No champion and no payout.";
+        else if (over) hype.textContent = "🏁 That's a wrap on the 2026 season. Thanks for playing — see you next year!";
         else hype.innerHTML = "👀 Your name could be next. Week " + wk + " champ gets <b>$" + (st.payout || 0) + "</b>. Who\'s taking it? 💰";
       }
-      if (b.current_week && wk !== b.current_week && card) card.setAttribute("data-submit", "closed");
+      if (over || (b.current_week && wk !== b.current_week && card)) {
+        if (card) card.setAttribute("data-submit", "closed");
+      }
     }
     document.body.classList.remove("no-board");
     syncNav(b);
@@ -382,11 +412,17 @@
       var row15 = document.createElement("tr");
       row15.setAttribute("data-wk", "15");
       row15.innerHTML = "<td class=\"wk\">Wk 15</td><td class=\"who\" title=\"Mario (Niños Bonitos)\"><span class=\"hrow\"><span class=\"cup\" aria-hidden=\"true\">🏆</span><b class=\"nm\">Mario</b></span><span class=\"tag\">Niños Bonitos</span></td><td class=\"num\">10/16<span class=\"hnote\">won outright</span></td><td class=\"num cash\">$140<span class=\"dim\">7 entries</span></td>";
-      var top15 = hall.querySelector("tr[data-wk]") || hall.querySelector("tr.tot");
-      if (top15 && top15.parentNode) top15.parentNode.insertBefore(row15, top15);
-      else (hall.querySelector("tbody") || hall).appendChild(row15);
+      placeHallRow(hall, row15, 15);
       var tot15 = hall.querySelector("tr.tot .cash");
       if (tot15) tot15.textContent = "$1320";
+    }
+    if (!hall.querySelector("[data-wk=\"16\"]")) {
+      var row16 = document.createElement("tr");
+      row16.setAttribute("data-wk", "16");
+      row16.innerHTML = "<td class=\"wk\">Wk 16</td><td class=\"who\" title=\"Andy (Comish)\"><span class=\"hrow\"><span class=\"cup\" aria-hidden=\"true\">🏆</span><b class=\"nm\">Andy</b></span><span class=\"tag\">Comish</span></td><td class=\"num\">10/16<span class=\"hnote\">won outright</span></td><td class=\"num cash\">$100<span class=\"dim\">2 entries</span></td>";
+      placeHallRow(hall, row16, 16);
+      var tot16 = hall.querySelector("tr.tot .cash");
+      if (tot16) tot16.textContent = "$1420";
     }
     Object.keys(BYE_WEEKS).forEach(function (wk) {
       if (hall.querySelector("[data-wk=\"" + wk + "\"]")) return;
@@ -407,6 +443,19 @@
       }
     });
     paintHallCounts(hall);
+  }
+  function placeHallRow(hall, row, wk) {
+    var marked = hall.querySelectorAll("tr[data-wk]");
+    var before = null;
+    for (var i = 0; i < marked.length; i++) {
+      if (Number(marked[i].getAttribute("data-wk")) < Number(wk)) { before = marked[i]; break; }
+    }
+    if (before && before.parentNode) before.parentNode.insertBefore(row, before);
+    else {
+      var totRow = hall.querySelector("tr.tot");
+      if (totRow && totRow.parentNode) totRow.parentNode.insertBefore(row, totRow);
+      else (hall.querySelector("tbody") || hall).appendChild(row);
+    }
   }
   // ×N is the number of Hall rows for that champion. Recomputed after any insert so a new week cannot leave the older rows stale.
   function paintHallCounts(hall) {

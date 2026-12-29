@@ -13,7 +13,7 @@ function page(file) {
 
 function board(week) {
   return {
-    week, current_week: week, year: 2026,
+    week, current_week: week, year: 2026, season_over: false,
     status: {
       week, state: 'open', text: {}, games_final: 0, games_total: 16,
       submit_open: true, picks_locked: false, payout: 0, entries: 0, leaders: []
@@ -33,7 +33,7 @@ function gamesPayload(week, {current} = {}) {
     });
   }
   return {
-    ok: true, week, current_week: current === undefined ? week : current, open: true, locked: false,
+    ok: true, week, current_week: current === undefined ? week : current, season_over: false, open: true, locked: false,
     now: '2026-12-09T18:00:00.000Z', lock_at: games[0].lock_at,
     tiebreaker_game: games[3].matchup, tiebreaker_lock_at: games[3].lock_at, tiebreaker_locked: false,
     games
@@ -91,8 +91,11 @@ test('both pages carry a reusable Week 15 buy-in announcement', () => {
   }
   const home = page('index.html');
   const submit = page('submit.html');
-  assert.ok(home.indexOf('class="announce"') < home.indexOf('id="status-card"'));
+  assert.ok(home.indexOf('class="announce"') < home.indexOf('id="sec-champs"'));
+  assert.ok(home.indexOf('id="sec-champs"') < home.indexOf('id="status-card"'));
   assert.ok(submit.indexOf('class="announce"') < submit.indexOf('id="topnote"'));
+  assert.match(home, /That's a wrap on the 2026 Fam Bash Pickems season/);
+  assert.match(submit, /That's a wrap on the 2026 Fam Bash Pickems season/);
   assert.match(fs.readFileSync(path.join(__dirname, '../public/live.js'), 'utf8'), /syncAnnounce\(b\.current_week\)/);
   assert.match(submit, /syncAnnounce\(s\.current_week\)/);
 });
@@ -105,7 +108,7 @@ test('the home banner shows while the live week is 14 and hides at week 15', asy
   assert.equal(banner.getAttribute('role'), 'status');
   assert.equal(banner.getAttribute('data-until-week'), '15');
   assert.equal(banner.parentElement.tagName, 'MAIN');
-  assert.equal(banner.nextElementSibling.id, 'status-card');
+  assert.equal(banner.nextElementSibling.classList.contains('wrapup'), true);
   assert.match(banner.textContent, TEXT);
   assert.match(banner.textContent, STILL);
 
@@ -132,13 +135,15 @@ test('the home banner shows while the live week is 14 and hides at week 15', asy
   dom.window.close();
 });
 
-test('a failed home-page load leaves the banner up', async () => {
+test('a failed home-page load leaves the wrap-up up and the old $20 banner hidden', async () => {
   const {dom, errors} = load('index.html', () => Promise.reject(new Error('offline')));
   const doc = dom.window.document;
   const banner = doc.querySelector('.announce');
+  const wrap = doc.querySelector('.announce.wrapup');
   await waitFor(() => doc.getElementById('board-error') && !doc.getElementById('board-error').hidden);
-  assert.equal(banner.hidden, false);
-  assert.match(banner.textContent, TEXT);
+  assert.equal(banner.hidden, true);
+  assert.equal(wrap.hidden, false);
+  assert.match(wrap.textContent, /That's a wrap on the 2026 Fam Bash Pickems season/);
   assert.equal(banner.isConnected, true);
   assert.deepEqual(errors, []);
   dom.window.close();
@@ -150,7 +155,7 @@ test('the submit banner follows current_week and survives a failed load', async 
     const doc = dom.window.document;
     const banner = doc.querySelector('.announce');
     assert.equal(banner.parentElement.tagName, 'MAIN');
-    assert.equal(banner.nextElementSibling.id, 'topnote');
+    assert.equal(banner.nextElementSibling.classList.contains('wrapup'), true);
     assert.match(banner.textContent, TEXT);
     assert.match(banner.textContent, STILL);
     return {dom, doc, banner, errors};
@@ -179,7 +184,8 @@ test('the submit banner follows current_week and survives a failed load', async 
 
   const failed = await open(() => Promise.reject(new Error('offline')));
   await new Promise((r) => setTimeout(r, 40));
-  assert.equal(failed.banner.hidden, false);
+  assert.equal(failed.banner.hidden, true);
+  assert.equal(failed.doc.querySelector('.announce.wrapup').hidden, false);
   assert.equal(failed.banner.isConnected, true);
   assert.deepEqual(failed.errors, []);
   failed.dom.window.close();

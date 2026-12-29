@@ -15,7 +15,7 @@ function week11() {
     });
   }
   return {
-    ok: true, week: 11, current_week: 11, open: true, locked: false,
+    ok: true, week: 11, current_week: 11, season_over: false, open: true, locked: false,
     now: '2026-11-18T03:20:00.000Z', lock_at: games[0].lock_at,
     tiebreaker_game: games[12].matchup, tiebreaker_lock_at: games[12].lock_at, tiebreaker_locked: false,
     games
